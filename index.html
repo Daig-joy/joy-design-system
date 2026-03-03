@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>JOY | Design System [SYS.VER.1.0]</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&display=swap"
+        rel="stylesheet">
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
     <style>
         :root {
             /* Brand Colors */
@@ -15,11 +18,12 @@
             --joy-grey: #E0E0E0;
             --joy-lime: #EDFFAD;
             --joy-white: #FFFFFF;
-            
+
             /* Typography */
             --font-primary: 'Source Code Pro', monospace;
-            --font-display: 'Twobit', 'Source Code Pro', monospace; /* Fallback */
-            
+            --font-display: 'Twobit', 'Source Code Pro', monospace;
+            /* Fallback */
+
             /* Layout Structure */
             --grid-border: rgba(224, 224, 224, 0.15);
         }
@@ -27,13 +31,14 @@
         /* Try loading Twobit locally if placed according to relative path */
         @font-face {
             font-family: 'Twobit';
-            src: url('../Brand_Onboarding/assets/fonts/Twobit-Bold.otf') format('opentype');
+            src: url('assets/fonts/Twobit-Bold.otf') format('opentype');
             font-weight: bold;
             font-style: normal;
         }
+
         @font-face {
             font-family: 'Twobit';
-            src: url('../Brand_Onboarding/assets/fonts/Twobit.otf') format('opentype');
+            src: url('assets/fonts/Twobit.otf') format('opentype');
             font-weight: normal;
             font-style: normal;
         }
@@ -42,7 +47,8 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            cursor: none; /* Interactive custom cursor */
+            cursor: none;
+            /* Interactive custom cursor */
         }
 
         body {
@@ -59,7 +65,10 @@
         body::before {
             content: "";
             position: fixed;
-            top: 0; left: 0; width: 100vw; height: 100vh;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
             background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
             opacity: 0.05;
             pointer-events: none;
@@ -69,8 +78,10 @@
         /* Custom Cursor */
         #cursor {
             position: fixed;
-            top: 0; left: 0;
-            width: 24px; height: 24px;
+            top: 0;
+            left: 0;
+            width: 24px;
+            height: 24px;
             border: 2px solid var(--joy-lime);
             pointer-events: none;
             z-index: 10000;
@@ -78,8 +89,10 @@
             mix-blend-mode: difference;
             transition: width 0.15s, height 0.15s, background-color 0.15s, border-width 0.15s;
         }
+
         #cursor.hover-state {
-            width: 60px; height: 60px;
+            width: 60px;
+            height: 60px;
             background-color: var(--joy-lime);
             mix-blend-mode: screen;
             opacity: 0.8;
@@ -104,26 +117,48 @@
             padding: 3rem 2rem;
             position: relative;
         }
-        
+
         /* Grid Span Helpers */
-        .col-12 { grid-column: span 12; }
-        .col-8  { grid-column: span 8; }
-        .col-6  { grid-column: span 6; }
-        .col-4  { grid-column: span 4; }
-        .col-3  { grid-column: span 3; }
+        .col-12 {
+            grid-column: span 12;
+        }
+
+        .col-8 {
+            grid-column: span 8;
+        }
+
+        .col-6 {
+            grid-column: span 6;
+        }
+
+        .col-4 {
+            grid-column: span 4;
+        }
+
+        .col-3 {
+            grid-column: span 3;
+        }
 
         @media (max-width: 1024px) {
-            .col-6, .col-4, .col-3, .col-8 { grid-column: span 12; border-right: none;}
+
+            .col-6,
+            .col-4,
+            .col-3,
+            .col-8 {
+                grid-column: span 12;
+                border-right: none;
+            }
         }
 
         /* Typography Styles */
-        h1, .display-txt {
+        h1,
+        .display-txt {
             font-family: var(--font-display);
             text-transform: uppercase;
             font-weight: bold;
             color: var(--joy-lime);
         }
-        
+
         .hero-title {
             font-size: clamp(4rem, 10vw, 14rem);
             line-height: 0.85;
@@ -138,7 +173,7 @@
             margin-bottom: 2rem;
             letter-spacing: -0.02em;
         }
-        
+
         .tagline {
             font-weight: 800;
             font-size: clamp(1.5rem, 3vw, 3rem);
@@ -165,19 +200,33 @@
             max-width: 70ch;
         }
 
-        .text-light { font-weight: 300; }
-        .text-regular { font-weight: 400; }
-        .text-medium { font-weight: 500; }
-        .text-semibold { font-weight: 600; }
-        .text-bold { font-weight: 700; }
-        
+        .text-light {
+            font-weight: 300;
+        }
+
+        .text-regular {
+            font-weight: 400;
+        }
+
+        .text-medium {
+            font-weight: 500;
+        }
+
+        .text-semibold {
+            font-weight: 600;
+        }
+
+        .text-bold {
+            font-weight: 700;
+        }
+
         /* Component: Color Swatch */
         .swatch-group {
             display: flex;
             flex-direction: column;
             gap: 2rem;
         }
-        
+
         .swatch {
             width: 100%;
             height: 200px;
@@ -189,14 +238,39 @@
             outline: 1px solid var(--grid-border);
             transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        .swatch:hover { transform: scale(0.98); }
-        
-        .swatch-lime { background: var(--joy-lime); color: var(--joy-darker); outline: none;}
-        .swatch-grey { background: var(--joy-grey); color: var(--joy-darker); outline: none;}
-        .swatch-dark { background: var(--joy-darker); color: var(--joy-grey); }
-        
-        .swatch-name { font-weight: 700; font-size: 1.25rem; text-transform: uppercase;}
-        .swatch-hex { font-family: var(--font-primary); font-size: 1.5rem; font-weight: 800;}
+
+        .swatch:hover {
+            transform: scale(0.98);
+        }
+
+        .swatch-lime {
+            background: var(--joy-lime);
+            color: var(--joy-darker);
+            outline: none;
+        }
+
+        .swatch-grey {
+            background: var(--joy-grey);
+            color: var(--joy-darker);
+            outline: none;
+        }
+
+        .swatch-dark {
+            background: var(--joy-darker);
+            color: var(--joy-grey);
+        }
+
+        .swatch-name {
+            font-weight: 700;
+            font-size: 1.25rem;
+            text-transform: uppercase;
+        }
+
+        .swatch-hex {
+            font-family: var(--font-primary);
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
 
         /* Component: Buttons */
         .btn {
@@ -220,32 +294,46 @@
             background: transparent;
             border: 1px solid var(--joy-lime);
         }
-        
+
         .btn::before {
             content: '';
             position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
             background: var(--joy-lime);
             z-index: -1;
             transform: scaleX(0);
             transform-origin: right;
             transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
         }
-        .btn:hover { color: var(--joy-darker); }
-        .btn:hover::before { transform: scaleX(1); transform-origin: left; }
+
+        .btn:hover {
+            color: var(--joy-darker);
+        }
+
+        .btn:hover::before {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
 
         .btn-solid {
             background: var(--joy-lime);
             color: var(--joy-darker);
             border-color: var(--joy-lime);
         }
-        .btn-solid::before { background: var(--joy-grey); }
+
+        .btn-solid::before {
+            background: var(--joy-grey);
+        }
 
         /* Component: Inputs */
         .input-wrapper {
             margin-bottom: 2rem;
             max-width: 400px;
         }
+
         .input-wrapper label {
             display: block;
             margin-bottom: 0.5rem;
@@ -255,9 +343,10 @@
             color: var(--joy-grey);
             letter-spacing: 1px;
         }
+
         .joy-input {
             width: 100%;
-            background: rgba(224,224,224,0.03);
+            background: rgba(224, 224, 224, 0.03);
             border: 1px solid var(--grid-border);
             color: var(--joy-white);
             padding: 1.25rem;
@@ -265,22 +354,51 @@
             font-size: 1rem;
             transition: all 0.3s ease;
         }
+
         .joy-input:focus {
             outline: none;
             border-color: var(--joy-lime);
             background: rgba(237, 255, 173, 0.05);
             box-shadow: inset 4px 0 0 0 var(--joy-lime);
         }
-        .joy-input::placeholder { color: rgba(224,224,224,0.3); }
+
+        .joy-input::placeholder {
+            color: rgba(224, 224, 224, 0.3);
+        }
 
         /* Tech Crosshairs to break the grid */
         .crosshair {
-            position: absolute; width: 15px; height: 15px;
+            position: absolute;
+            width: 15px;
+            height: 15px;
         }
-        .crosshair::before, .crosshair::after { content: ''; position: absolute; background: var(--joy-lime); }
-        .crosshair::before { top: 7px; left: 0; width: 100%; height: 1px; }
-        .crosshair::after { left: 7px; top: 0; height: 100%; width: 1px; }
-        .ch-br { bottom: -8px; right: -8px; z-index: 10;}
+
+        .crosshair::before,
+        .crosshair::after {
+            content: '';
+            position: absolute;
+            background: var(--joy-lime);
+        }
+
+        .crosshair::before {
+            top: 7px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+        }
+
+        .crosshair::after {
+            left: 7px;
+            top: 0;
+            height: 100%;
+            width: 1px;
+        }
+
+        .ch-br {
+            bottom: -8px;
+            right: -8px;
+            z-index: 10;
+        }
 
         /* Decorative Marquee */
         .marquee {
@@ -292,11 +410,13 @@
             border-top: 1px solid var(--grid-border);
             border-bottom: 1px solid var(--grid-border);
         }
+
         .marquee-inner {
             display: flex;
             width: 200%;
             animation: scroll 15s linear infinite;
         }
+
         .marquee span {
             font-weight: 800;
             text-transform: uppercase;
@@ -304,9 +424,15 @@
             padding: 0 2rem;
             white-space: nowrap;
         }
+
         @keyframes scroll {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
         }
 
         /* Hardware Spec List */
@@ -314,6 +440,7 @@
             list-style: none;
             margin-top: 2rem;
         }
+
         .spec-list li {
             border-bottom: 1px solid var(--grid-border);
             padding: 1rem 0;
@@ -321,38 +448,73 @@
             justify-content: space-between;
             font-size: 0.9rem;
         }
-        .spec-list li:last-child { border-bottom: none; }
-        .spec-key { color: rgba(224,224,224,0.6); text-transform: uppercase; }
-        .spec-val { color: var(--joy-lime); font-weight: 700; text-transform: uppercase;}
+
+        .spec-list li:last-child {
+            border-bottom: none;
+        }
+
+        .spec-key {
+            color: rgba(224, 224, 224, 0.6);
+            text-transform: uppercase;
+        }
+
+        .spec-val {
+            color: var(--joy-lime);
+            font-weight: 700;
+            text-transform: uppercase;
+        }
 
         /* Visual placeholder boxes for assets if missing */
-        .asset-placeholder {
+        .asset-box {
             width: 100%;
-            aspect-ratio: 16/9;
-            background: rgba(224,224,224,0.05);
-            border: 1px dashed rgba(224,224,224,0.3);
+            background: rgba(224, 224, 224, 0.05);
+            border: 1px dashed rgba(224, 224, 224, 0.3);
             display: flex;
             align-items: center;
             justify-content: center;
-            color: rgba(224,224,224,0.5);
+            color: rgba(224, 224, 224, 0.5);
             font-size: 0.8rem;
             text-transform: uppercase;
             letter-spacing: 2px;
             margin-bottom: 1rem;
             transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
         }
-        .asset-placeholder:hover {
+
+        .asset-box img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .asset-box:hover {
             border-color: var(--joy-lime);
-            color: var(--joy-lime);
-            background: rgba(237, 255, 173, 0.05);
+        }
+
+        .asset-box:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Model viewer overrides */
+        model-viewer {
+            width: 100%;
+            height: 300px;
+            --poster-color: transparent;
         }
 
         /* Helpers */
-        .mt-4 { margin-top: 4rem; }
-        .mb-2 { margin-bottom: 2rem; }
+        .mt-4 {
+            margin-top: 4rem;
+        }
 
+        .mb-2 {
+            margin-bottom: 2rem;
+        }
     </style>
 </head>
+
 <body>
 
     <!-- Custom Cursor -->
@@ -360,20 +522,24 @@
 
     <div class="marquee">
         <div class="marquee-inner">
-            <span>GAME. EARN. JOY! █ THE FIRST GAMEFI HARDWARE PUBLISHER █ JOY GENESIS: MULTICHAIN AAA GAMING CONSOLE</span>
-            <span>GAME. EARN. JOY! █ THE FIRST GAMEFI HARDWARE PUBLISHER █ JOY GENESIS: MULTICHAIN AAA GAMING CONSOLE</span>
+            <span>GAME. EARN. JOY! █ THE FIRST GAMEFI HARDWARE PUBLISHER █ JOY GENESIS: MULTICHAIN AAA GAMING
+                CONSOLE</span>
+            <span>GAME. EARN. JOY! █ THE FIRST GAMEFI HARDWARE PUBLISHER █ JOY GENESIS: MULTICHAIN AAA GAMING
+                CONSOLE</span>
         </div>
     </div>
 
     <div class="grid-container">
-        
+
         <!-- Hero Section -->
-        <header class="ds-cell col-12" style="background: radial-gradient(circle at center, rgba(36,36,36,1) 0%, rgba(21,21,21,1) 100%); min-height: 80vh; display:flex; flex-direction:column; justify-content:center;">
+        <header class="ds-cell col-12"
+            style="background: radial-gradient(circle at center, rgba(36,36,36,1) 0%, rgba(21,21,21,1) 100%); min-height: 80vh; display:flex; flex-direction:column; justify-content:center;">
             <div class="sys-label">001 // Core Identity</div>
             <h1 class="hero-title interactive">JOY<br>DESIGN<br>SYSTEM</h1>
             <h2 class="tagline interactive">Game. Earn. JOY!</h2>
             <p class="mt-4 text-medium" style="max-width: 600px; font-size: 1.25rem;">
-                The canonical visual identity reference for JOY (Joy Tech). This UI library embodies the technical credibility, community-first energy, and hardware-meets-Web3 precision of the JOY ecosystem.
+                The canonical visual identity reference for JOY (Joy Tech). This UI library embodies the technical
+                credibility, community-first energy, and hardware-meets-Web3 precision of the JOY ecosystem.
             </p>
             <div class="crosshair ch-br"></div>
         </header>
@@ -382,8 +548,9 @@
         <section class="ds-cell col-4">
             <div class="sys-label">002 // Palette</div>
             <h2 class="section-title">Color System</h2>
-            <p class="mb-2">A dual-base system of Soft Dark and Circuit Grey provides the foundation. Signal Lime acts as the singular high-impact action colour.</p>
-            
+            <p class="mb-2">A dual-base system of Soft Dark and Circuit Grey provides the foundation. Signal Lime acts
+                as the singular high-impact action colour.</p>
+
             <div class="swatch-group">
                 <div class="swatch swatch-dark interactive">
                     <span class="swatch-name">Soft Dark</span>
@@ -392,12 +559,13 @@
                         <div class="sys-label" style="position:static; margin-top:0.5rem;">PRIMARY BACKGROUND</div>
                     </div>
                 </div>
-                
+
                 <div class="swatch swatch-grey interactive">
                     <span class="swatch-name">Circuit<br>Grey</span>
                     <div>
                         <div class="swatch-hex">#E0E0E0</div>
-                        <div class="sys-label" style="color:var(--joy-darker); position:static; margin-top:0.5rem;">PRIMARY LIGHT / TEXT</div>
+                        <div class="sys-label" style="color:var(--joy-darker); position:static; margin-top:0.5rem;">
+                            PRIMARY LIGHT / TEXT</div>
                     </div>
                 </div>
 
@@ -405,7 +573,8 @@
                     <span class="swatch-name">Signal<br>Lime</span>
                     <div>
                         <div class="swatch-hex">#EDFFAD</div>
-                        <div class="sys-label" style="color:var(--joy-darker); position:static; margin-top:0.5rem;">ACTION / ACCENT</div>
+                        <div class="sys-label" style="color:var(--joy-darker); position:static; margin-top:0.5rem;">
+                            ACTION / ACCENT</div>
                     </div>
                 </div>
             </div>
@@ -416,25 +585,35 @@
         <section class="ds-cell col-8">
             <div class="sys-label">003 // Typography</div>
             <h2 class="section-title">Type Hierarchy</h2>
-            <p class="mb-2">Source Code Pro acts as the core workhorse. Twobit is reserved strictly for exceptional display pops and Easter eggs.</p>
+            <p class="mb-2">Source Code Pro acts as the core workhorse. Twobit is reserved strictly for exceptional
+                display pops and Easter eggs.</p>
 
             <div style="margin-top: 4rem;">
-                <h3 class="display-txt" style="font-size: clamp(3rem, 6vw, 6rem); line-height: 0.9; margin-bottom: 2rem;">JOYOUS OCCASION<br>SYSTEM PROTOCOL</h3>
-                <div class="sys-label" style="position:relative; margin-bottom: 1rem; color:var(--joy-lime);">↳ TWOBIT BOLD (RARE SHOWCASE)</div>
+                <h3 class="display-txt"
+                    style="font-size: clamp(3rem, 6vw, 6rem); line-height: 0.9; margin-bottom: 2rem;">JOYOUS
+                    OCCASION<br>SYSTEM PROTOCOL</h3>
+                <div class="sys-label" style="position:relative; margin-bottom: 1rem; color:var(--joy-lime);">↳ TWOBIT
+                    BOLD (RARE SHOWCASE)</div>
             </div>
 
             <div style="margin-top: 4rem; padding-top: 4rem; border-top: 1px dashed var(--grid-border);">
-                <div style="font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 600; line-height: 1.1; margin-bottom: 1rem; color:var(--joy-grey);">
+                <div
+                    style="font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 600; line-height: 1.1; margin-bottom: 1rem; color:var(--joy-grey);">
                     MULTICHAIN AAA GAMING CONSOLE
                 </div>
-                <div class="sys-label" style="position:relative; margin-bottom: 2rem; color:var(--joy-lime);">↳ SOURCE CODE PRO SEMIBOLD (HEADINGS)</div>
+                <div class="sys-label" style="position:relative; margin-bottom: 2rem; color:var(--joy-lime);">↳ SOURCE
+                    CODE PRO SEMIBOLD (HEADINGS)</div>
 
-                <div style="font-size: 1.25rem; font-weight: 400; line-height: 1.6; max-width: 800px; color:rgba(224,224,224,0.8);">
-                    JOY Genesis positions itself as the physical distribution gateway for Web3 games. Designed to run high-fidelity blockchain-native games seamlessly across nearly every EVM-compatible chain via the Hyperplay integration alongside standard Steam/Epic titles.
+                <div
+                    style="font-size: 1.25rem; font-weight: 400; line-height: 1.6; max-width: 800px; color:rgba(224,224,224,0.8);">
+                    JOY Genesis positions itself as the physical distribution gateway for Web3 games. Designed to run
+                    high-fidelity blockchain-native games seamlessly across nearly every EVM-compatible chain via the
+                    Hyperplay integration alongside standard Steam/Epic titles.
                 </div>
-                <div class="sys-label" style="position:relative; margin-top: 1rem; color:var(--joy-lime);">↳ SOURCE CODE PRO REGULAR (BODY)</div>
+                <div class="sys-label" style="position:relative; margin-top: 1rem; color:var(--joy-lime);">↳ SOURCE CODE
+                    PRO REGULAR (BODY)</div>
             </div>
-            
+
             <ul class="spec-list">
                 <li><span class="spec-key">Typeface</span><span class="spec-val">Source Code Pro</span></li>
                 <li><span class="spec-key">Role</span><span class="spec-val">Headlines & Body</span></li>
@@ -447,7 +626,7 @@
         <section class="ds-cell col-6">
             <div class="sys-label">004 // Interface Components</div>
             <h2 class="section-title">Interactive Elements</h2>
-            
+
             <div class="mt-4">
                 <p class="sys-label" style="position:relative; margin-bottom:1rem;">BUTTONS . ACTIVE STATES</p>
                 <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
@@ -474,29 +653,53 @@
         <section class="ds-cell col-6" style="background: rgba(224,224,224,0.02);">
             <div class="sys-label">005 // Visual Assets</div>
             <h2 class="section-title">Product & Mascot</h2>
-            
-            <p style="margin-bottom: 2rem;">Always display Genesis renders on Soft Dark backgrounds. Do not add drop shadows directly to the render files.</p>
-            
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+
+            <p style="margin-bottom: 2rem;">Always display Genesis renders on Soft Dark backgrounds. Do not add drop
+                shadows directly to the render files.</p>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+
+                <!-- 3D Asset -->
+                <div class="col-12" style="grid-column: span 2;">
+                    <div class="asset-box interactive" style="height: 300px; border: 1px solid var(--joy-lime);">
+                        <model-viewer src="assets/3d/JOY Genesis 3D.glb" auto-rotate camera-controls
+                            shadow-intensity="1" exposure="1" environment-image="legacy"></model-viewer>
+                    </div>
+                    <div class="sys-label" style="position:relative; color: var(--joy-lime);">INTERACTIVE 3D ASSET //
+                        MULTICHAIN CONSOLE</div>
+                </div>
+
+                <!-- Product Render 2D -->
                 <div>
-                    <!-- Asset placeholder pointing to actual local file if available -->
-                    <div class="asset-placeholder interactive" style="background-image: url('../../Knowledge Base/Brand/JOY Genesis Product Render 2D/Right Front JOY Genesis.png'); background-size: cover; background-position: center; border: 1px solid var(--grid-border);">
-                        <span>REQ: GENESIS_RENDER_RF</span>
+                    <div class="asset-box interactive">
+                        <img src="assets/images/Right Front JOY Genesis.png" alt="JOY Genesis">
                     </div>
                     <div class="sys-label" style="position:relative;">DEFAULT HERO ANGLE // 1920X1080</div>
                 </div>
+
+                <!-- Logo -->
                 <div>
-                    <div class="asset-placeholder interactive" style="border: 1px solid var(--joy-lime); color: var(--joy-lime);">
-                        <span>REQ: JOY_LOGO_TEXT_1.PNG</span>
+                    <div class="asset-box interactive" style="padding: 2rem;">
+                        <img src="assets/images/logo_header.png" alt="JOY Logo">
                     </div>
                     <div class="sys-label" style="position:relative;">PRIMARY LOCKUP (CONFIG 1)</div>
                 </div>
+
+                <!-- Mascot -->
+                <div>
+                    <div class="asset-box interactive" style="padding: 2rem; max-width: 50%;">
+                        <img src="assets/images/icon.png" alt="JOY Mascot">
+                    </div>
+                    <div class="sys-label" style="position:relative;">PLAYFUL MASCOT / LOGOMARK</div>
+                </div>
+
             </div>
 
             <ul class="spec-list" style="margin-top: 3rem;">
                 <li><span class="spec-key">Partner Node</span><span class="spec-val">Somnia Network</span></li>
                 <li><span class="spec-key">Partner Node</span><span class="spec-val">Moonbeam</span></li>
-                <li><span class="spec-key">Software Overlay</span><span class="spec-val">JOY Store (Hyperplay)</span></li>
+                <li><span class="spec-key">Software Overlay</span><span class="spec-val">JOY Store (Hyperplay)</span>
+                </li>
             </ul>
         </section>
 
@@ -524,4 +727,5 @@
         });
     </script>
 </body>
+
 </html>
